@@ -5,7 +5,6 @@
 ### Dependencies
 - A standard C library
 - C99 compiler or later
-- POSIX-compliant environment i think
 
 ### Build configuration
 You can configure the build to use a different compiler, or a cross-compiler:
@@ -14,7 +13,7 @@ You can configure the build to use a different compiler, or a cross-compiler:
 - CROSS\_COMPILE: Defaults to nothing, specifies cross-compiler prefix.
 - LDFLAGS: Defaults to nothing, specifies linker flags.
 - PREFIX: Defaults to `/usr/local`, specifies installation prefix for the interpreter.
-- DESTDIR: Defaults to nothing, specifies the location of $PREFIX.
+- DESTDIR: Defaults to nothing, specifies the parent location of $PREFIX.
 
 There are also two (or three I guess) targets that can be built:
 - `all`: Builds both the regular and optimizing versions of the interpreter
