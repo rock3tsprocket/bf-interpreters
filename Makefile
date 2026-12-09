@@ -5,7 +5,7 @@
 #
 # 1. Redistributions of source code must retain the above copyright notice, this list of conditions and
 # the following disclaimer.
-
+#
 # 2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions
 # and the following disclaimer in the documentation and/or other materials provided with the
 # distribution.
@@ -34,20 +34,29 @@ LDFLAGS :=
 PREFIX := /usr/local
 
 .PHONY: all
-all: bf
-	@printf " Congratulations! The interpreter should be built now.\n \
-	If you want to install it, run 'make install'.\n \
+all: bf bf-optimizing
+	@printf " The interpreter should be built now (\`bf\` and/or \`bf-optimizing\`).\n \
+	If you want to install it, run 'make install[-bf|-optimizing]'.\n \
 	If you don't want it to install to /usr/local, do\n \
-	'make PREFIX=[install location] install'.\n"
+	'make PREFIX=[install location] install[-bf|-optimizing]'.\n"
 	
 bf:
 	${CC} ${CFLAGS} -o bf bf.c ${LDFLAGS}
+bf-optimizing:
+	${CC} ${CFLAGS} -DOPTIMIZED_VERSION -o bf-optimizing bf.c
 	
-.PHONY: clean
-clean:
+.PHONY: clean clean-bf clean-optimizing
+clean: clean-bf clean-optimizing
+
+clean-bf:
 	rm -f bf
+clean-optimizing:
+	rm -f bf-optimizing
 
-.PHONY: install
-install: bf
-	install --mode=755 bf ${PREFIX}/bin
+.PHONY: install install-bf install-optimizing
+install: install-bf install-optimizing
 
+install-bf:
+	install --mode=755 bf ${DESTDIR}${PREFIX}/bin
+install-optimizing:
+	install --mode=755 bf-optimizing ${DESTDIR}${PREFIX}/bin
