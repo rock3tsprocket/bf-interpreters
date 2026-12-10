@@ -9,7 +9,7 @@ int main(int argc, char *argv[]) {
     /* Prepare variables */
     uint8_t  cells[30000];
     uint16_t dp = 0;
-    uint32_t ip = 0;
+    size_t ip = 0;
     size_t filesize = 0;
     size_t i = 0;
     uint8_t tempcounter = 0;
@@ -108,9 +108,9 @@ int main(int argc, char *argv[]) {
 #endif
 
     /* Prepare jump table */
-    uint32_t sp = 0;
-    uint32_t stack[filesize];
-    uint32_t jump[filesize];
+    size_t sp = 0;
+    size_t stack[filesize];
+    size_t jump[filesize];
     for (i = 0; i < filesize; i++) {
         switch (ir_code[i]) {
             case '[':
